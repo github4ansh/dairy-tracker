@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────
+#  Dairy Dashboard – Configuration
+# ─────────────────────────────────────────────────
+
+# DATA SOURCE
+# Set to "local" or "gdrive"
+data_source: "local"
+
+# LOCAL FILE SETTINGS
+# Path to the Excel workbook when using local mode
+local:
+  file_path: "data/dairy_master.xlsx"
+
+# GOOGLE DRIVE SETTINGS
+# When data_source is "gdrive", the app will pull the Excel from Drive.
+# Option 1 – Shareable link (anyone with link can view):
+#   Set the file_id from the Drive URL.
+#   e.g. https://drive.google.com/file/d/<FILE_ID>/view → copy <FILE_ID>
+# Option 2 – Service account (private files):
+#   Place your service-account JSON key at the path below.
+gdrive:
+  file_id: "YOUR_GOOGLE_DRIVE_FILE_ID_HERE"
+  # auth_method: "public_link" or "service_account"
+  auth_method: "public_link"
+  service_account_key_path: "credentials/service_account.json"
+
+# CACHE
+# How many seconds to cache the Excel before re-reading (default 5 min)
+cache_ttl_seconds: 300
+
+# SHEET NAME MAPPINGS
+# Map logical names to actual sheet names in your Excel workbook.
+# Update these to match your file's sheet names exactly.
+sheets:
+  master: "Master Database"
+  milk_yield: "Milk Yield Master"
+  breeding: "Breeding Details"
+  calving: "Calving Details"
+  pregnancy: "Pregnancy Details"
